@@ -1,5 +1,5 @@
 /* ==========================================================
-   기초 학습자를 위한 To-Do List 스타일 시트 (style.css)
+   대학생 과제 마감 관리 앱 스타일 시트
    디자인 컨셉: 깔끔하고 모던한 글래스모피즘 & 부드러운 인터랙션
    ========================================================== */
 
@@ -92,7 +92,6 @@ body {
 }
 
 /* 5. 메인 카드 */
-.login-card,
 .todo-card {
   background: var(--card-bg);
   backdrop-filter: blur(12px);
@@ -106,154 +105,29 @@ body {
   gap: 20px;
 }
 
-.login-card {
-  gap: 18px;
-}
-
-.login-heading {
-  text-align: left;
-}
-
-.login-kicker {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: var(--primary-color);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.login-heading h2 {
-  margin-bottom: 4px;
-  color: var(--text-main);
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
-}
-
-.login-heading p {
-  color: var(--text-muted);
-  font-size: 0.88rem;
-}
-
-.login-form {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.auth-view[hidden] {
-  display: none;
-}
-
-.login-label {
-  margin-top: 4px;
+.field-label {
   color: var(--text-main);
   font-size: 0.84rem;
   font-weight: 600;
 }
 
-.login-input {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: var(--radius-md);
-  outline: none;
-  background: #f8fafc;
-  color: var(--text-main);
-  font: inherit;
-  font-size: 0.92rem;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
-}
-
-.login-input::placeholder {
-  color: #94a3b8;
-}
-
-.login-input:focus {
-  border-color: var(--primary-color);
-  background: #fff;
-  box-shadow: var(--shadow-input-focus);
-}
-
-.login-btn {
-  min-height: 48px;
-  margin-top: 10px;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--primary-color);
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.login-btn:hover {
-  background: #4f46e5;
-}
-
-.login-btn:active {
-  transform: translateY(1px);
-}
-
-.login-btn:focus-visible,
-.auth-switch:focus-visible {
-  outline: 3px solid rgba(99, 102, 241, 0.3);
-  outline-offset: 2px;
-}
-
-.login-switch-copy {
-  margin-top: 2px;
-  color: var(--text-muted);
-  font-size: 0.84rem;
-  text-align: center;
-}
-
-.auth-switch {
-  padding: 2px 4px;
-  border: 0;
-  background: none;
-  color: var(--primary-color);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.login-field-hint {
-  margin-top: -6px;
-  color: var(--text-muted);
-  font-size: 0.76rem;
-  line-height: 1.5;
-}
-
-.login-message:empty {
-  display: none;
-}
-
-.login-message[data-state="error"] {
-  color: var(--danger-color);
-}
-
-.login-message[data-state="info"] {
-  color: var(--primary-color);
-}
-
-.login-note {
-  margin-top: 2px;
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  line-height: 1.55;
-}
 
 /* 6. 입력 폼 영역 */
-.todo-form {
+.assignment-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(170px, 0.8fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.form-field {
   display: flex;
-  gap: 10px;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .input-wrapper {
-  flex: 1;
   position: relative;
 }
 
@@ -361,12 +235,66 @@ body {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06);
 }
 
+.todo-item.overdue {
+  border-color: #fecaca;
+  background: #fff7f7;
+  box-shadow: inset 3px 0 0 #ef4444, var(--shadow-sm);
+}
+
+.todo-item.overdue .assignment-deadline {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
 .todo-content-group {
   display: flex;
   align-items: center;
   gap: 12px;
   flex: 1;
-  min-width: 0; /* 긴 텍스트 줄바꿈을 위한 필수 속성 */
+  min-width: 0;
+}
+
+.assignment-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.deadline-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.assignment-deadline {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.assignment-deadline.no-deadline {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.deadline-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.overdue-badge {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.today-badge {
+  background: #fef3c7;
+  color: #92400e;
 }
 
 /* 커스텀 체크박스 */
@@ -388,6 +316,11 @@ body {
 
 .todo-checkbox:hover {
   border-color: var(--primary-color);
+}
+
+.todo-checkbox:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.28);
+  outline-offset: 3px;
 }
 
 .todo-checkbox:checked {
@@ -444,6 +377,11 @@ body {
 .delete-btn:hover {
   color: var(--danger-color);
   background-color: var(--danger-bg-hover);
+}
+
+.delete-btn:focus-visible {
+  outline: 3px solid rgba(239, 68, 68, 0.28);
+  outline-offset: 2px;
 }
 
 /* 8. 빈 화면 안내 (Empty State) */
@@ -524,17 +462,18 @@ body {
     padding: 16px 12px;
   }
   
-  .login-card,
   .todo-card {
     padding: 18px 14px;
   }
 
-  .login-heading h2 {
-    font-size: 1.2rem;
+  .assignment-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 
-  .login-switch-copy {
-    font-size: 0.82rem;
+  .add-btn {
+    min-height: 48px;
+    width: 100%;
   }
   
   .app-title {
@@ -542,10 +481,6 @@ body {
   }
   
   .add-btn span {
-    display: none; /* 모바일에서 아이콘만 노출 */
-  }
-  
-  .add-btn {
-    padding: 0 14px;
+    display: inline;
   }
 }

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>심플 To-Do List | 기초 학습자용</title>
+  <title>과제마감 알리미 | 대학생 과제 관리</title>
+  <meta name="description" content="대학생 과제의 마감일과 완료 상태를 한눈에 관리하고, 브라우저에 저장하세요.">
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,119 +18,52 @@
     <!-- 헤더 영역 -->
     <header class="app-header">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
-        <div class="badge">Beginner Friendly</div>
+        <div class="badge">대학생 과제 관리</div>
         <a href="/game" style="color: #6366f1; text-decoration: none; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 999px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); transition: all 0.2s;" onmouseover="this.style.background='rgba(99, 102, 241, 0.2)'" onmouseout="this.style.background='rgba(99, 102, 241, 0.1)'">🕹️ 테트리스 게임 바로가기 →</a>
       </div>
-      <h1 class="app-title">Simple To-Do List</h1>
-      <p class="app-subtitle">기초 학습자를 위한 단일 사용자 할 일 관리 앱</p>
+      <h1 class="app-title">과제마감 알리미</h1>
+      <p class="app-subtitle">여러 과제의 마감일과 진행 상황을 한눈에 관리하세요.</p>
     </header>
-
-    <section class="login-card" aria-labelledby="login-title">
-      <div class="login-heading">
-        <span class="login-kicker" id="auth-kicker">SIGN IN</span>
-        <h2 id="login-title">다시 만나 반가워요</h2>
-        <p id="auth-subtitle">ID와 비밀번호를 입력해 주세요.</p>
-      </div>
-
-      <form class="login-form auth-view" id="login-form" aria-describedby="login-preview-note">
-        <label class="login-label" for="login-id">ID</label>
-        <input
-          class="login-input"
-          type="text"
-          id="login-id"
-          name="login-id"
-          placeholder="아이디를 입력하세요"
-          autocomplete="username"
-          required
-        >
-
-        <label class="login-label" for="login-password">Password</label>
-        <input
-          class="login-input"
-          type="password"
-          id="login-password"
-          name="login-password"
-          placeholder="비밀번호를 입력하세요"
-          autocomplete="current-password"
-          required
-        >
-
-        <button class="login-btn" type="submit">로그인</button>
-        <p class="login-switch-copy">처음 방문하셨나요? <button class="auth-switch" id="show-signup" type="button">회원가입</button></p>
-      </form>
-
-      <form class="login-form auth-view" id="signup-form" aria-describedby="login-preview-note" hidden>
-        <label class="login-label" for="signup-id">ID</label>
-        <input
-          class="login-input"
-          type="text"
-          id="signup-id"
-          name="signup-id"
-          placeholder="사용할 아이디를 입력하세요"
-          autocomplete="username"
-          required
-        >
-        <p class="login-field-hint">ID 중복 확인은 인증 서비스 연결 후 사용할 수 있습니다.</p>
-
-        <label class="login-label" for="signup-password">Password</label>
-        <input
-          class="login-input"
-          type="password"
-          id="signup-password"
-          name="signup-password"
-          placeholder="비밀번호를 입력하세요"
-          autocomplete="new-password"
-          required
-        >
-
-        <label class="login-label" for="signup-password-confirm">Password 확인</label>
-        <input
-          class="login-input"
-          type="password"
-          id="signup-password-confirm"
-          name="signup-password-confirm"
-          placeholder="비밀번호를 다시 입력하세요"
-          autocomplete="new-password"
-          required
-        >
-
-        <button class="login-btn" type="submit">가입하기</button>
-        <p class="login-switch-copy">이미 계정이 있나요? <button class="auth-switch" id="show-login" type="button">로그인</button></p>
-      </form>
-
-      <p class="login-note login-message" id="auth-message" role="status" aria-live="polite"></p>
-      <p class="login-note" id="login-preview-note" role="note">
-        UI 미리보기입니다. 계정이나 비밀번호를 저장·검증하지 않으며, 아래 Todo는 로그인 없이 사용할 수 있어 보호되지 않습니다.
-      </p>
-    </section>
 
     <!-- 메인 카드 컨테이너 -->
     <main class="todo-card">
-      <!-- 1. 할 일 입력 폼 (Create) -->
-      <form id="todo-form" class="todo-form" autocomplete="off">
-        <div class="input-wrapper">
-          <input 
-            type="text" 
-            id="todo-input" 
-            class="todo-input" 
-            placeholder="새로운 할 일을 입력하세요..." 
+      <!-- 과제명과 마감일 입력 -->
+      <form id="todo-form" class="assignment-form" autocomplete="off">
+        <div class="input-wrapper form-field">
+          <label class="field-label" for="todo-input">과제명</label>
+          <input
+            type="text"
+            id="todo-input"
+            class="todo-input"
+            placeholder="예: 자료구조 팀 프로젝트"
             maxlength="150"
-            aria-label="할 일 입력"
+            aria-label="과제명"
+            required
           >
         </div>
-        <button type="submit" id="add-btn" class="add-btn" aria-label="할 일 추가">
-          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <div class="form-field deadline-field">
+          <label class="field-label" for="todo-deadline">마감일</label>
+          <input
+            type="date"
+            id="todo-deadline"
+            class="todo-input"
+            aria-label="마감일"
+            required
+          >
+        </div>
+        <button type="submit" id="add-btn" class="add-btn" aria-label="과제 등록">
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
-          <span>추가</span>
+          <span>과제 등록</span>
         </button>
       </form>
 
-      <!-- 2. 할 일 목록 영역 (Read / Toggle / Delete) -->
+      <!-- 과제 목록, 완료 상태, 삭제 기능 -->
       <section class="todo-section">
-        <!-- 동적으로 할 일 항목들이 추가되는 UL 리스트 -->
-        <ul id="todo-list" class="todo-list" aria-label="할 일 목록"></ul>
+        <!-- 과제가 마감일 순서로 표시되는 목록 -->
+        <ul id="todo-list" class="todo-list" aria-label="과제 목록"></ul>
 
         <!-- 할 일이 없을 때 표시되는 빈 화면 (Empty State) -->
         <div id="empty-state" class="empty-state">
@@ -139,8 +73,8 @@
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
             </svg>
           </div>
-          <p class="empty-title">등록된 할 일이 없습니다</p>
-          <p class="empty-desc">위 입력창에 첫 번째 할 일을 작성하고 추가해보세요!</p>
+          <p class="empty-title">등록된 과제가 없습니다</p>
+          <p class="empty-desc">과제명과 마감일을 입력해 첫 과제를 추가해보세요.</p>
         </div>
       </section>
 
@@ -154,7 +88,7 @@
 
     <!-- 푸터 안내 -->
     <footer class="app-footer">
-      <p>단방향 데이터 흐름: <code>Event → State 변경 → Storage 저장 → 화면 Render</code></p>
+      <p>등록한 과제는 이 브라우저에 자동으로 저장됩니다.</p>
     </footer>
   </div>
 
